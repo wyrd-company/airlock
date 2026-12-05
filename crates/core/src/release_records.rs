@@ -55,6 +55,7 @@ pub(crate) fn candidates(model: &serde_json::Value, name: &str) -> bool {
         })
 }
 
+#[allow(clippy::result_large_err)] // Preserve the shared GitHub API diagnostic.
 pub(crate) async fn gather<G: GitHub>(
     client: &G,
     owner: &str,

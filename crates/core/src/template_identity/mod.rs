@@ -100,6 +100,7 @@ pub(crate) fn non_file_path(snapshot: &RepoSnapshot, path: &str) -> bool {
     })
 }
 
+#[allow(clippy::result_large_err)] // Preserve the shared GitHub API diagnostic.
 pub(crate) async fn gather<G: GitHub>(
     client: &G,
     snapshot: &RepoSnapshot,

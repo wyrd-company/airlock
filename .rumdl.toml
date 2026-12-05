@@ -6,3 +6,7 @@
 # markdown conventions.
 # Intents are intentionally excluded; `intentional check` validates them.
 exclude = [".intentional/intents"]
+
+[per-file-ignores]
+# Intentional writes release entries with the intent line breaks and indentation.
+"CHANGELOG.md" = ["MD009", "MD013"]
