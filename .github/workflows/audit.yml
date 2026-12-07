@@ -37,6 +37,7 @@ jobs:
         with:
           mode: repository
           token: ${{ github.token }}
+          policy: ${{ github.repository }}:.github/dogfood-policy.yml@${{ github.sha }}
           format: json
       - name: Summarize outcome
         if: always() && env.AIRLOCK_OUTCOME != ''

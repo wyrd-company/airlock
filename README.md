@@ -722,6 +722,8 @@ runs the action from this checkout (`uses: ./`) in repository mode with
 the same token in `AIRLOCK_RUN_TOKEN`. Each job declares only `read`
 permissions, which is what lets Airlock accept the run's token.
 
+Both workflows read their policy from `.github/dogfood-policy.yml`.
+
 ### A long-lived credential of your own
 
 A repository outside an organization's central audit can give the Action an
