@@ -1,0 +1,9 @@
+# Policy for Airlock's own audit workflows.
+version: 0.6.0
+exceptions:
+  REPO-META-07:
+    reason: Use the organization's topic vocabulary to check topic categories
+    topics: wyrd-company/.github:airlock/topics.yml
+  REPO-META-09:
+    reason: Use the organization's topic vocabulary to check declared topics
+    topics: wyrd-company/.github:airlock/topics.yml

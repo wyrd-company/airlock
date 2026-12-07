@@ -125,6 +125,7 @@ impl RepoSnapshot {
     /// Returns the API error that stopped the snapshot. A snapshot that cannot
     /// be built is an operational failure, not a finding: there is nothing to
     /// audit.
+    #[allow(clippy::result_large_err)] // Preserve the API diagnostic used by the rest of the client.
     pub async fn read<G: GitHub>(
         client: &G,
         owner: &str,
@@ -300,6 +301,7 @@ impl RepoSnapshot {
 /// # Errors
 ///
 /// Returns the API error that stopped the read.
+#[allow(clippy::result_large_err)] // Preserve the API diagnostic used by the rest of the client.
 pub async fn read_file_at<G: GitHub>(
     client: &G,
     owner: &str,
