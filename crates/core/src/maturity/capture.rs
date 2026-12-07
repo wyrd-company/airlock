@@ -7,6 +7,7 @@ use super::{observe, HistoryTag, Inputs, ObservationError, Observed};
 use std::collections::BTreeMap;
 
 /// Capture annotated objects once alongside the API audit's other Git inputs.
+#[allow(clippy::result_large_err)] // Preserve the API diagnostic used by the rest of the client.
 pub(crate) async fn gather_tags<G: crate::github::GitHub>(
     client: &G,
     owner: &str,
