@@ -42,7 +42,7 @@ tasks:
       - shellcheck scripts/*.sh action/*.sh
       - >-
         ryl check --config-file .ryl.yml .github/workflows/*.yml
-        .github/airlock.yml docs taskfile.yml action.yml
+        .github/airlock.yml .github/dogfood-policy.yml docs taskfile.yml action.yml
       - rumdl check .
       - intentional check
 
@@ -177,7 +177,9 @@ tasks:
     # (`airlock auth login`, or AIRLOCK_TOKEN), which `task check` has no
     # business requiring on a contributor's machine.
     cmds:
-      - cargo run --quiet -p airlock-cli -- audit wyrd-company/airlock --format json
+      - >-
+        cargo run --quiet -p airlock-cli -- audit wyrd-company/airlock --format json
+        --policy ./.github/dogfood-policy.yml
 
   dogfood:ci:
     desc: >-
@@ -193,6 +195,7 @@ tasks:
       - >-
         printenv AIRLOCK_RUN_TOKEN | cargo run --quiet -p airlock-cli --
         audit "$GITHUB_REPOSITORY" --mode repository --format json --token-stdin
+        --policy ./.github/dogfood-policy.yml
 
   check:
     desc: Everything CI runs that needs no secret — run this before pushing
