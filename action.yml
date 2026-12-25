@@ -91,7 +91,7 @@ runs:
         LD_LIBRARY_PATH: ""
         GCONV_PATH: ""
       with:
-        node-version: 24.22.3
+        node-version: 26.15.1
         # The caller's package.json is not the action's: never cache for it.
         package-manager-cache: false
     # Refuse, with a message, a runner whose /bin/sh is not dash on Linux:
