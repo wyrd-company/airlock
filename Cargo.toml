@@ -48,7 +48,7 @@ serde_norway = "0.9"
 sha2 = "0.10"
 thiserror = "2.0"
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
-toml = "0.8"
+toml = "1.0"
 # url is the parser reqwest resolves with. The write path validates its OAuth
 # host with the same type the request will use, so the two cannot disagree.
 url = "2.5"
